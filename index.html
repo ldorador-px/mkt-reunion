@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PXStudio Ads — Reunión de Marketing</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F5F2EC;
+  --bg2:#EDE9E0;
+  --bg3:#E3DED3;
+  --ink:#1C1B18;
+  --ink2:#4A4840;
+  --ink3:#8A8780;
+  --red:#D42B1C;
+  --red-light:#FAEDEB;
+  --red-mid:rgba(212,43,28,.15);
+  --white:#FFFFFF;
+  --border:#D8D3C8;
+  --border2:#C8C3B8;
+  --serif:'DM Serif Display',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+}
+html,body{width:100%;height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);overflow:hidden}
+
+#deck{width:100vw;height:100vh;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;padding:52px 68px 82px;opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease;transform:translateY(14px);overflow:hidden}
+.slide.active{opacity:1;pointer-events:all;transform:translateY(0)}
+
+.s-base{background:var(--bg)}
+.s-mid{background:var(--bg2)}
+.s-section{background:var(--bg3)}
+.s-cover{background:var(--ink)}
+
+/* NAV */
+#nav{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;background:rgba(28,27,24,.06);border:1px solid var(--border);border-radius:40px;padding:8px 20px;z-index:100}
+#nav button{background:none;border:none;color:var(--ink3);cursor:pointer;font-size:16px;padding:4px 8px;transition:color .2s;font-family:var(--sans)}
+#nav button:hover{color:var(--ink)}
+#slide-counter{font-size:11px;color:var(--ink3);min-width:52px;text-align:center;letter-spacing:.05em}
+#progress{width:72px;height:1.5px;background:var(--border);border-radius:2px;overflow:hidden}
+#progress-bar{height:100%;background:var(--red);border-radius:2px;transition:width .35s ease}
+
+/* TYPE */
+.eyebrow{font-size:10.5px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+.eyebrow.muted{color:var(--ink3)}
+.eyebrow.light{color:rgba(245,242,236,.5)}
+h1.hero{font-family:var(--serif);font-size:clamp(52px,7.5vw,88px);line-height:1.02;font-weight:400;color:var(--bg)}
+h2.title{font-family:var(--serif);font-size:clamp(34px,4.8vw,56px);line-height:1.08;font-weight:400;margin-bottom:32px;color:var(--ink)}
+h2.title.sm{font-size:clamp(28px,3.8vw,44px)}
+.lead{font-size:clamp(14px,1.4vw,17px);color:var(--ink2);line-height:1.75;max-width:620px}
+.body{font-size:13px;color:var(--ink2);line-height:1.65}
+
+/* LAYOUT */
+.cols-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cols-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.cols-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.fill{flex:1;display:flex;flex-direction:column;justify-content:center}
+
+/* CARDS */
+.card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:18px 20px}
+.card.r{border-color:rgba(212,43,28,.3);border-left:3px solid var(--red)}
+.card.g{border-color:rgba(20,110,70,.25);border-left:3px solid #146E46}
+.card.b{border-color:rgba(20,70,150,.25);border-left:3px solid #144696}
+
+/* STATS */
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:20px 18px}
+.stat .n{font-family:var(--serif);font-size:clamp(30px,4vw,46px);line-height:1;margin-bottom:6px;color:var(--ink)}
+.stat .n.red{color:var(--red)}
+.stat .n.grn{color:#146E46}
+.stat .n.ylw{color:#B07010}
+.stat .l{font-size:12px;color:var(--ink3);line-height:1.45}
+
+/* BADGE */
+.badge{display:inline-block;font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:20px;margin-bottom:8px}
+.br{background:var(--red-light);color:var(--red);border:1px solid rgba(212,43,28,.2)}
+.bg{background:rgba(20,110,70,.1);color:#146E46;border:1px solid rgba(20,110,70,.2)}
+.bb{background:rgba(20,70,150,.1);color:#144696;border:1px solid rgba(20,70,150,.2)}
+.bw{background:rgba(160,120,10,.1);color:#806010;border:1px solid rgba(160,120,10,.2)}
+.bx{background:var(--bg2);color:var(--ink2);border:1px solid var(--border)}
+
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl th{font-size:10px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);padding:7px 12px;border-bottom:1px solid var(--border);text-align:left;background:var(--bg2)}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--ink2);vertical-align:middle;background:var(--white)}
+.tbl td.w{color:#146E46;font-weight:500}
+.tbl td.l{color:var(--red)}
+.tbl td.dim{color:var(--ink3);font-size:11px;font-weight:500;background:var(--bg2)}
+.tbl tr:last-child td{border-bottom:none}
+
+/* QUOTE */
+.qblock{border-left:2px solid var(--red);padding:2px 18px;margin:16px 0}
+.qblock p{font-family:var(--serif);font-size:clamp(16px,2vw,22px);color:var(--ink);line-height:1.42;font-style:italic}
+
+/* BELIEF */
+.belief{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:10px}
+.belief .label{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.belief p{font-size:13.5px;color:var(--ink2);line-height:1.6}
+.belief p strong{color:var(--ink);font-weight:500}
+
+/* MSG */
+.msg{background:var(--white);border:1px solid var(--border);border-left:2px solid var(--red);border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:10px}
+.msg.g{border-left-color:#146E46}
+.msg .ml{font-size:10px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--red);margin-bottom:5px}
+.msg.g .ml{color:#146E46}
+.msg .mt{font-size:12.5px;line-height:1.6;color:var(--ink2)}
+.msg .mn{font-size:11px;color:var(--ink3);margin-top:5px;font-style:italic}
+
+/* TAG */
+.tag{display:inline-block;font-size:10px;padding:2px 7px;border-radius:20px;border:1px solid var(--border);color:var(--ink3);margin:2px 2px 0 0}
+
+/* SECTION BIG NUMBER */
+.secnum{font-family:var(--serif);font-size:clamp(100px,15vw,180px);color:var(--border);line-height:1;position:absolute;right:68px;bottom:52px;user-select:none}
+
+/* COVER */
+.vline-cover{position:absolute;top:0;left:68px;width:1px;height:100%;background:linear-gradient(to bottom,transparent,rgba(245,242,236,.15) 25%,rgba(245,242,236,.15) 75%,transparent)}
+
+hr.div{border:none;border-top:1px solid var(--border);margin:18px 0}
+</style>
+</head>
+<body>
+<div id="deck">
+
+<!-- 1. COVER -->
+<div class="slide s-cover active" id="s1">
+  <div class="vline-cover"></div>
+  <div style="flex:1"></div>
+  <div class="eyebrow light">PXStudio Ads · Reunión de Marketing · Mayo 2026</div>
+  <h1 class="hero">Lo que vemos.<br><span style="color:rgba(245,242,236,.4);font-style:italic">Lo que creemos.</span></h1>
+  <div style="margin-top:24px;width:40px;height:1px;background:var(--red)"></div>
+  <p style="font-size:clamp(13px,1.4vw,16px);color:rgba(245,242,236,.45);line-height:1.75;margin-top:14px">Mercado · Competencia · Canal directo · Relanzamiento</p>
+
+</div>
+
+<!-- 2. SECTION MERCADO -->
+<div class="slide s-section" id="s2">
+  <div class="secnum">01</div>
+  <div class="fill">
+    <div class="eyebrow">El mercado</div>
+    <h2 class="title" style="font-size:clamp(38px,5.5vw,64px);max-width:620px">El viajero ya<br>está buscando.<br><span style="color:var(--ink3);font-style:italic">¿Tu hotel aparece?</span></h2>
+  </div>
+</div>
+
+<!-- 3. DATOS MERCADO -->
+<div class="slide s-base" id="s3">
+  <div class="eyebrow">Lo que dice el sector en 2025–2026</div>
+  <h2 class="title sm" style="margin-bottom:22px">Cuatro datos que<br>definen el negocio</h2>
+  <div class="stat-grid" style="margin-bottom:22px">
+    <div class="stat"><div class="n red">70%</div><div class="l">de los viajeros empieza su búsqueda de alojamiento en Google</div></div>
+    <div class="stat"><div class="n ylw">94%</div><div class="l">usa metasearch para comparar tarifas antes de decidir dónde reservar</div></div>
+    <div class="stat"><div class="n red">20%</div><div class="l">comisión promedio que cobra Booking por cada reserva generada</div></div>
+    <div class="stat"><div class="n grn">Top 3</div><div class="l">posición del canal directo en el 90% de los mercados analizados (SiteMinder 2026)</div></div>
+  </div>
+  <div class="qblock">
+    <p>"Las reservas directas no solo se mantienen — los huéspedes que reservan directo eligen habitaciones de mayor valor, se quedan más tiempo y agregan extras."</p>
+  </div>
+  <p class="body" style="color:var(--ink3);margin-top:8px">Fuente: SiteMinder Hotel Booking Trends 2026 · Triptease Direct Booking Data 2025</p>
+</div>
+
+<!-- 4. LO QUE CREEMOS / MERCADO -->
+<div class="slide s-mid" id="s4">
+  <div class="eyebrow">Nuestra lectura</div>
+  <h2 class="title sm" style="margin-bottom:22px">Lo que creemos<br>sobre el mercado hoy</h2>
+  <div style="display:flex;flex-direction:column;gap:10px;max-width:860px">
+    <div class="belief">
+      <div class="label">Creemos que →</div>
+      <p>El canal directo <strong>ya no es opcional</strong>. Es la diferencia entre rentabilidad y depender para siempre de las OTAs. Cada mes sin Ads es plata que se va a Booking.</p>
+    </div>
+    <div class="belief">
+      <div class="label">Creemos que →</div>
+      <p>El problema del hotelero boutique no es falta de demanda. Es que <strong>esa demanda la capturan las OTAs</strong> porque están mejor posicionadas en el momento exacto de la decisión.</p>
+    </div>
+    <div class="belief">
+      <div class="label">Creemos que →</div>
+      <p>El mercado LATAM está <strong>subatendido por los grandes players</strong>. Nadie habla su idioma, nadie entiende su estacionalidad, nadie tiene un modelo pensado para su tamaño.</p>
+    </div>
+    <div class="belief">
+      <div class="label">Creemos que →</div>
+      <p>PXStudio Ads tiene una <strong>ventana de tiempo</strong> para posicionarse como el referente del canal directo en hotelería boutique latinoamericana antes de que lleguen los competidores globales.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 5. SECTION COMPETENCIA -->
+<div class="slide s-section" id="s5">
+  <div class="secnum">02</div>
+  <div class="fill">
+    <div class="eyebrow">La competencia</div>
+    <h2 class="title" style="font-size:clamp(38px,5.5vw,64px);max-width:640px">Quiénes juegan.<br>Cómo jugamos.<br><span style="color:var(--ink3);font-style:italic">Dónde ganamos.</span></h2>
+  </div>
+</div>
+
+<!-- 6. COMPETENCIA TRES NIVELES -->
+<div class="slide s-base" id="s6">
+  <div class="eyebrow">Análisis competitivo</div>
+  <h2 class="title sm" style="margin-bottom:18px">Tres tipos de<br>competencia</h2>
+  <div class="cols-3" style="gap:14px;margin-bottom:16px">
+
+    <div class="card" style="border-top:3px solid var(--red);border-radius:0 0 12px 12px;padding-top:16px">
+      <div class="badge br">Competencia global</div>
+      <p style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:6px">Plataformas internacionales</p>
+      <p class="body" style="margin-bottom:12px">No compiten en el día a día en LATAM — pero definen el estándar del mercado y eventualmente llegarán. Referencia, no amenaza inmediata.</p>
+      <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;border-top:1px solid var(--border);padding-top:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-weight:500;color:var(--ink)">Cloudbeds</span>
+          <span class="l" style="font-size:11px">Solo sus clientes PMS</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-weight:500;color:var(--ink)">Triptease</span>
+          <span class="l" style="font-size:11px">Cadenas y grupos grandes</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-weight:500;color:var(--ink)">SiteMinder</span>
+          <span class="w" style="font-size:11px">Complementario ✓</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-top:3px solid #B07010;border-radius:0 0 12px 12px;padding-top:16px">
+      <div class="badge bw">Competencia diaria</div>
+      <p style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:6px">Agencias genéricas de Google Ads</p>
+      <p class="body" style="margin-bottom:12px">Con quienes competimos en cada propuesta. Cobran gestión fija sin importar resultados. No entienden de Google Hotel Ads ni de estacionalidad hotelera.</p>
+      <div style="display:flex;flex-direction:column;gap:5px;font-size:12px;border-top:1px solid var(--border);padding-top:10px">
+        <div style="display:flex;gap:6px;align-items:flex-start"><span style="color:var(--red)">✕</span><span style="color:var(--ink2)">Sin especialización en alojamiento</span></div>
+        <div style="display:flex;gap:6px;align-items:flex-start"><span style="color:var(--red)">✕</span><span style="color:var(--ink2)">Cobran aunque no haya resultados</span></div>
+        <div style="display:flex;gap:6px;align-items:flex-start"><span style="color:var(--red)">✕</span><span style="color:var(--ink2)">No conocen Google Hotel Ads</span></div>
+      </div>
+    </div>
+
+    <div class="card" style="border-top:3px solid #144696;border-radius:0 0 12px 12px;padding-top:16px">
+      <div class="badge bb">La inercia</div>
+      <p style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:6px">Gestión interna del alojamiento</p>
+      <p class="body" style="margin-bottom:12px">El dueño lo hace solo o tiene a alguien del equipo "que sabe de redes". La competencia más difícil — no es una empresa, es la resistencia al cambio.</p>
+      <div style="display:flex;flex-direction:column;gap:5px;font-size:12px;border-top:1px solid var(--border);padding-top:10px">
+        <div style="display:flex;gap:6px;align-items:flex-start"><span style="color:var(--red)">✕</span><span style="color:var(--ink2)">Sin tiempo ni conocimiento técnico</span></div>
+        <div style="display:flex;gap:6px;align-items:flex-start"><span style="color:var(--red)">✕</span><span style="color:var(--ink2)">Optimización nula o esporádica</span></div>
+        <div style="display:flex;gap:6px;align-items:flex-start"><span style="color:var(--red)">✕</span><span style="color:var(--ink2)">Costo oculto en tiempo del dueño</span></div>
+      </div>
+    </div>
+
+  </div>
+  <div style="border-top:1px solid var(--border);padding-top:10px">
+    <p style="font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px">Fuentes consultadas</p>
+    <p style="font-size:11px;color:var(--ink3);line-height:1.8">
+      <a href="https://www.cloudbeds.com/digital-marketing-solution/" target="_blank" style="color:var(--ink3);text-decoration:underline">cloudbeds.com/digital-marketing-solution</a> ·
+      <a href="https://www.triptease.com/en/platform" target="_blank" style="color:var(--ink3);text-decoration:underline">triptease.com/en/platform</a> ·
+      <a href="https://www.siteminder.com/" target="_blank" style="color:var(--ink3);text-decoration:underline">siteminder.com</a> ·
+      <a href="https://hoteltechreport.com/marketing/direct-booking-tools/triptease" target="_blank" style="color:var(--ink3);text-decoration:underline">hoteltechreport.com/triptease</a> ·
+      <a href="https://www.siteminder.com/hotel-booking-trends/" target="_blank" style="color:var(--ink3);text-decoration:underline">siteminder.com/hotel-booking-trends</a> ·
+      <a href="https://www.triptease.com/resources/the-triptease-dmp-integrated-hotel-marketing" target="_blank" style="color:var(--ink3);text-decoration:underline">triptease.com/dmp</a>
+    </p>
+  </div>
+</div>
+
+<!-- 7. CREEMOS / COMPETENCIA -->
+<div class="slide s-mid" id="s7">
+  <div class="eyebrow">Nuestra lectura de la competencia</div>
+  <h2 class="title sm" style="margin-bottom:22px">Lo que creemos<br>sobre los competidores</h2>
+  <div class="cols-2" style="gap:18px">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="belief">
+        <div class="label">Cloudbeds</div>
+        <p>Para acceder a su módulo de marketing, el hotel tiene que cambiar todo su sistema. <strong>Alta barrera de entrada = nuestra oportunidad.</strong> Nosotros nos conectamos con lo que el hotel ya tiene.</p>
+      </div>
+      <div class="belief">
+        <div class="label">Triptease</div>
+        <p>Tecnología sólida, casos potentes (54x ROAS, $1.3M/mes). Pero pensada para cadenas con equipos de marketing. <strong>El hotelero boutique no tiene tiempo para aprender una plataforma.</strong> Nosotros lo hacemos por él.</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="belief">
+        <div class="label">SiteMinder</div>
+        <p>No es un competidor — es un aliado potencial. Muchos clientes de SiteMinder no tienen quién les gestione las campañas. <strong>Ese es exactamente nuestro cliente.</strong></p>
+      </div>
+      <div class="belief">
+        <div class="label">El gap que nadie cubre</div>
+        <p>Ningún player global está pensado para el dueño de hotel boutique latinoamericano sin equipo, sin inglés y que quiere resultados sin tecnicismos. <strong>Ese lugar es nuestro si lo tomamos.</strong></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 8. SECTION DIFERENCIALES -->
+<div class="slide s-section" id="s8">
+  <div class="secnum">03</div>
+  <div class="fill">
+    <div class="eyebrow">Nuestros diferenciales</div>
+    <h2 class="title" style="font-size:clamp(38px,5.5vw,64px);max-width:640px">Lo que ningún<br>competidor puede<br><span style="color:var(--ink3);font-style:italic">decir hoy.</span></h2>
+  </div>
+</div>
+
+<!-- 9. LOS 6 DIFERENCIALES -->
+<div class="slide s-base" id="s9">
+  <div class="eyebrow">Por qué PXStudio Ads</div>
+  <h2 class="title sm" style="margin-bottom:20px">6 argumentos<br>que nos separan</h2>
+  <div class="cols-3">
+    <div class="card r"><div class="badge br">Diferencial 1</div><p style="font-size:14px;font-weight:500;margin-bottom:5px;color:var(--ink)">Sin lock-in tecnológico</p><p class="body">Funciona con cualquier motor de reservas. No hay que cambiar de PMS. La competencia requiere ser cliente primero.</p></div>
+    <div class="card r"><div class="badge br">Diferencial 2</div><p style="font-size:14px;font-weight:500;margin-bottom:5px;color:var(--ink)">Precio transparente</p><p class="body">USD 150 + 14% visible desde el primer contacto. La competencia esconde el precio detrás de una demo.</p></div>
+    <div class="card r"><div class="badge br">Diferencial 3</div><p style="font-size:14px;font-weight:500;margin-bottom:5px;color:var(--ink)">Persona, no IA</p><p class="body">CSM dedicado + 2 reuniones/mes. La competencia automatiza. El hotelero boutique quiere hablar con alguien.</p></div>
+    <div class="card"><div class="badge bx">Diferencial 4</div><p style="font-size:14px;font-weight:500;margin-bottom:5px;color:var(--ink)">LATAM nativo</p><p class="body">Español, destinos argentinos, estacionalidad local. Los players globales no hablan el idioma del mercado.</p></div>
+    <div class="card"><div class="badge bx">Diferencial 5</div><p style="font-size:14px;font-weight:500;margin-bottom:5px;color:var(--ink)">Integración Pxsol</p><p class="body">Tecnología propia del ecosistema. Ningún competidor tiene esto para el segmento hotelero argentino.</p></div>
+    <div class="card"><div class="badge bx">Diferencial 6</div><p style="font-size:14px;font-weight:500;margin-bottom:5px;color:var(--ink)">Boutique-first</p><p class="body">Diseñado para 10–25 habitaciones. Triptease y Cloudbeds van a cadenas. Somos la única opción para el dueño independiente.</p></div>
+  </div>
+</div>
+
+<!-- 10. SECTION RELANZAMIENTO -->
+<div class="slide s-section" id="s10">
+  <div class="secnum">04</div>
+  <div class="fill">
+    <div class="eyebrow">El problema interno</div>
+    <h2 class="title" style="font-size:clamp(38px,5.5vw,64px);max-width:680px">Nuestros clientes<br>no ven lo que<br><span style="color:var(--ink3);font-style:italic">hacemos por ellos.</span></h2>
+  </div>
+</div>
+
+<!-- 11. DIAGNÓSTICO -->
+<div class="slide s-base" id="s11">
+  <div class="eyebrow">Lo que vemos hoy en nuestra base</div>
+  <h2 class="title sm" style="margin-bottom:18px">El gap no es de producto.<br>Es de narrativa.</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+    <div>
+      <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border)">
+        <span style="font-family:var(--serif);font-size:42px;line-height:1;color:#146E46">490</span>
+        <div>
+          <p style="font-size:11px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:#146E46">contratos de Ads activos</p>
+          <p style="font-size:11px;color:var(--ink3)">33% de la base total de Pxsol</p>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:9px">
+        <div class="card" style="display:flex;gap:12px;align-items:flex-start">
+          <span style="color:var(--red);font-size:15px;flex-shrink:0;margin-top:1px">✕</span>
+          <div><p style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:2px">Comunicación variable</p><p class="body">Sin cadencia definida. Depende de cada CSM, no de un proceso.</p></div>
+        </div>
+        <div class="card" style="display:flex;gap:12px;align-items:flex-start">
+          <span style="color:var(--red);font-size:15px;flex-shrink:0;margin-top:1px">✕</span>
+          <div><p style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:2px">Nos perciben como técnicos</p><p class="body">El alojamiento lo ve como una conexión, no como un equipo estratégico.</p></div>
+        </div>
+        <div class="card" style="display:flex;gap:12px;align-items:flex-start">
+          <span style="color:var(--red);font-size:15px;flex-shrink:0;margin-top:1px">✕</span>
+          <div><p style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:2px">Resultados en métricas, no en plata</p><p class="body">El reporte muestra clics. El cliente quiere saber cuánto ahorró en comisiones.</p></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border)">
+        <span style="font-family:var(--serif);font-size:42px;line-height:1;color:#144696">~1.010</span>
+        <div>
+          <p style="font-size:11px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:#144696">alojamientos sin Ads</p>
+          <p style="font-size:11px;color:var(--ink3)">67% de la base — universo activable</p>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:9px">
+        <div class="card" style="display:flex;gap:12px;align-items:flex-start">
+          <span style="color:var(--red);font-size:15px;flex-shrink:0;margin-top:1px">✕</span>
+          <div><p style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:2px">Solo reciben emails genéricos</p><p class="body">Sin segmentación, sin urgencia, sin personalización por destino.</p></div>
+        </div>
+        <div class="card" style="display:flex;gap:12px;align-items:flex-start">
+          <span style="color:var(--red);font-size:15px;flex-shrink:0;margin-top:1px">✕</span>
+          <div><p style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:2px">El mensaje describe funciones</p><p class="body">No muestra el costo real de no tener Ads. No habla en plata.</p></div>
+        </div>
+        <div class="card" style="background:rgba(20,70,150,.05);border-color:rgba(20,70,150,.2);display:flex;gap:12px;align-items:flex-start">
+          <span style="color:#144696;font-size:15px;flex-shrink:0;margin-top:1px">→</span>
+          <div><p style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:2px">Convertir el 10% sería +100 contratos</p><p class="body">Con una tasa de activación del 10%, el crecimiento es inmediato y con costo de adquisición mínimo.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 12. CREEMOS / CLIENTES CON ADS -->
+<div class="slide s-mid" id="s12">
+  <div class="eyebrow">Clientes con Ads — lo que creemos</div>
+  <h2 class="title sm" style="margin-bottom:22px">El trabajo ya existe.<br>Hay que hacerlo visible.</h2>
+  <div class="cols-2" style="gap:18px;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="belief">
+        <div class="label">Creemos que →</div>
+        <p>El reporte tiene que empezar con un número en dinero: <strong>"Este mes te ahorraste $X en comisiones de OTA."</strong> Todo lo demás es contexto de ese número.</p>
+      </div>
+      <div class="belief">
+        <div class="label">Creemos que →</div>
+        <p>Hay que mostrar el trabajo invisible. Cada ajuste, cada optimización — si no se lo contamos, el hotel asume que no pasa nada. <strong>El servicio que no se ve, no se valora.</strong></p>
+      </div>
+      <div class="belief">
+        <div class="label">Creemos que →</div>
+        <p>3 mensajes al mes — insight · detrás de escena · previo a reunión — <strong>cambian completamente la percepción</strong> sin agregar carga operativa significativa.</p>
+      </div>
+    </div>
+    <div>
+      <div class="msg g">
+        <div class="ml">Ejemplo — mensaje "detrás de escena"</div>
+        <div class="mt">"Esta semana ajustamos las pujas porque detectamos que el costo por clic subía en tu destino. Lo corregimos antes de que impacte. Todo sigue bien — solo quería que lo supieras."</div>
+        <div class="mn">Este mensaje genera más retención que cualquier reporte.</div>
+      </div>
+      <div class="msg g">
+        <div class="ml">Ejemplo — apertura de reunión</div>
+        <div class="mt">"Este mes generamos X reservas directas — aproximadamente $Y que no le pagaste a Booking. Te cuento el detalle."</div>
+        <div class="mn">El número de dinero como primer dato de cada reunión.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 13. CREEMOS / CLIENTES SIN ADS -->
+<div class="slide s-mid" id="s13">
+  <div class="eyebrow">Clientes sin Ads — lo que creemos</div>
+  <h2 class="title sm" style="margin-bottom:22px">Nuestros mejores<br>leads ya son clientes.</h2>
+  <div class="cols-2" style="gap:18px;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="belief">
+        <div class="label">Creemos que →</div>
+        <p>Los clientes Pxsol sin Ads son el segmento de <strong>menor costo de adquisición posible</strong>. Ya confían en nosotros. El trabajo es mostrarles lo que se están perdiendo.</p>
+      </div>
+      <div class="belief">
+        <div class="label">Creemos que →</div>
+        <p>El mensaje tiene que hablar en plata, no en funcionalidades. No "activá Google Hotel Ads". Sino: <strong>"¿Cuánto te costó Booking este mes?"</strong></p>
+      </div>
+      <div class="belief">
+        <div class="label">Creemos que →</div>
+        <p>La urgencia tiene que ser real y localizada. <strong>"Temporada alta en Mendoza empieza en noviembre. Los que activan ahora ganan posición antes."</strong> No es presión genérica — es el momento exacto.</p>
+      </div>
+    </div>
+    <div>
+      <div class="msg">
+        <div class="ml">Ejemplo — día 1</div>
+        <div class="mt">"¿Sabías que el 94% de los viajeros compara precios en Google antes de reservar? Si tu tarifa directa no aparece ahí, la reserva termina en Booking. Con tu motor activo, podés estar. ¿Te cuento cómo?"</div>
+        <div class="mn">Dato + problema + gancho. No vende todavía.</div>
+      </div>
+      <div class="msg">
+        <div class="ml">Ejemplo — día 4, caso similar</div>
+        <div class="mt">"Piattelli Wine Resort en Cafayate generó más de 800 reservas directas por Google con Pxsol Ads. Antes iban a las OTAs. ¿Hacemos un análisis de tu hotel?"</div>
+        <div class="mn">Prueba social local. Un hotel parecido al suyo.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 14. SECTION CIERRE -->
+<div class="slide s-section" id="s14">
+  <div class="secnum">05</div>
+  <div class="fill">
+    <div class="eyebrow">Para arrancar</div>
+    <h2 class="title" style="font-size:clamp(38px,5.5vw,64px);max-width:680px">Tres cosas que<br>creemos que hay<br><span style="color:var(--ink3);font-style:italic">que hacer primero.</span></h2>
+  </div>
+</div>
+
+<!-- 15. LAS TRES APUESTAS -->
+<div class="slide s-base" id="s15">
+  <div class="eyebrow">Nuestras apuestas</div>
+  <h2 class="title sm" style="margin-bottom:26px">Lo que creemos que<br>hay que resolver primero</h2>
+  <div style="display:flex;flex-direction:column;gap:14px;max-width:800px">
+    <div style="display:flex;gap:20px;align-items:flex-start">
+      <div style="width:34px;height:34px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex-shrink:0;margin-top:2px;font-family:var(--serif);color:var(--bg)">1</div>
+      <div>
+        <p style="font-size:15px;font-weight:500;color:var(--ink);margin-bottom:4px">Hacer el servicio visible con una cadencia mínima</p>
+        <p class="body">Tres mensajes al mes para clientes activos. Sistemáticos, no variables. El trabajo invisible tiene que empezar a verse — si no se ve, no se valora y no se retiene.</p>
+        <div style="margin-top:7px"><span class="tag">CSM</span><span class="tag">WhatsApp</span></div>
+      </div>
+    </div>
+    <hr class="div" style="margin:2px 0">
+    <div style="display:flex;gap:20px;align-items:flex-start">
+      <div style="width:34px;height:34px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex-shrink:0;margin-top:2px;font-family:var(--serif);color:var(--bg)">2</div>
+      <div>
+        <p style="font-size:15px;font-weight:500;color:var(--ink);margin-bottom:4px">Cambiar el lenguaje: de métricas a dinero</p>
+        <p class="body">En el reporte, en los mensajes, en la propuesta para nuevos clientes. "Te ahorraste $X en comisiones este mes" es mejor que cualquier gráfico de CPL o ROAS.</p>
+        <div style="margin-top:7px"><span class="tag">Reporte</span><span class="tag">Comunicación</span></div>
+      </div>
+    </div>
+    <hr class="div" style="margin:2px 0">
+    <div style="display:flex;gap:20px;align-items:flex-start">
+      <div style="width:34px;height:34px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex-shrink:0;margin-top:2px;font-family:var(--serif);color:var(--bg)">3</div>
+      <div>
+        <p style="font-size:15px;font-weight:500;color:var(--ink);margin-bottom:4px">Activar los 1.010 alojamientos sin Ads</p>
+        <p class="body">Ya sabemos quiénes son y dónde están. La oportunidad está medida — falta la campaña. Convertir el 10% son +100 contratos nuevos con costo de adquisición mínimo.</p>
+        <div style="margin-top:7px"><span class="tag">Campaña interna</span><span class="tag">Email</span><span class="tag">WhatsApp</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 16. CIERRE -->
+<div class="slide s-cover" id="s16">
+  <div class="vline-cover"></div>
+  <div style="flex:1"></div>
+  <div class="eyebrow light">Ahora es turno de marketing</div>
+  <h1 class="hero" style="font-size:clamp(44px,6vw,72px)">¿Cómo lo<br><span style="color:rgba(245,242,236,.4);font-style:italic">comunicamos?</span></h1>
+  <div style="margin-top:28px;display:flex;flex-direction:column;gap:10px;max-width:680px">
+    <p style="font-size:15px;color:rgba(245,242,236,.5);line-height:1.7">Esto es lo que vemos y lo que creemos. Ahora necesitamos que marketing nos diga:</p>
+    <div style="margin-top:6px;display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;gap:12px;align-items:flex-start;font-size:14px;color:rgba(245,242,236,.4)"><span style="color:var(--red);margin-top:2px">→</span><span>¿Cómo traducimos estas creencias en campañas concretas para cada segmento?</span></div>
+      <div style="display:flex;gap:12px;align-items:flex-start;font-size:14px;color:rgba(245,242,236,.4)"><span style="color:var(--red);margin-top:2px">→</span><span>¿Qué canales priorizamos y con qué frecuencia?</span></div>
+      <div style="display:flex;gap:12px;align-items:flex-start;font-size:14px;color:rgba(245,242,236,.4)"><span style="color:var(--red);margin-top:2px">→</span><span>¿Cómo hacemos que el mensaje "en plata" llegue de forma consistente en todos los touchpoints?</span></div>
+    </div>
+  </div>
+  <div style="margin-top:48px;font-size:11px;color:rgba(245,242,236,.2);letter-spacing:.06em;text-transform:uppercase">PXStudio Ads · Material de reunión · Mayo 2026</div>
+</div>
+
+</div>
+
+<div id="nav">
+  <button onclick="go(-1)">←</button>
+  <div id="progress"><div id="progress-bar"></div></div>
+  <span id="slide-counter">1 / 16</span>
+  <button onclick="go(1)">→</button>
+</div>
+
+<script>
+const slides=document.querySelectorAll('.slide'),total=slides.length;let cur=0;
+function show(n){slides[cur].classList.remove('active');cur=Math.max(0,Math.min(total-1,n));slides[cur].classList.add('active');document.getElementById('slide-counter').textContent=(cur+1)+' / '+total;document.getElementById('progress-bar').style.width=((cur+1)/total*100)+'%'}
+function go(d){show(cur+d)}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown')go(1);if(e.key==='ArrowLeft'||e.key==='ArrowUp')go(-1)});
+show(0);
+</script>
+</body>
+</html>
